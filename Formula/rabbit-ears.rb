@@ -46,7 +46,11 @@ class RabbitEars < Formula
       The service's environment sets RABBIT_EARS_DB; run other commands
       against the same database with it, for example:
         RABBIT_EARS_DB=#{var}/rabbit-ears/rabbit-ears.db rabbit-ears reset-password <email>
-      Other settings (RABBIT_EARS_PORT, RABBIT_EARS_URL, ...): rabbit-ears --help
+      Other settings (RABBIT_EARS_PORT, RABBIT_EARS_URL, ...) are listed by
+        rabbit-ears --help
+      and set for the service as KEY=value lines in
+        ~/.homebrew/services/rabbit-ears.env
+      followed by brew services restart rabbit-ears.
     EOS
   end
 
@@ -69,7 +73,7 @@ class RabbitEars < Formula
       health = nil
       30.times do
         sleep 1
-        health = Utils.popen_read("curl", "-fsS", "http://127.0.0.1:#{port}/api/v2/health")
+        health = Utils.popen_read("curl", "-fsS", "--max-time", "5", "http://127.0.0.1:#{port}/api/v2/health")
         break if $CHILD_STATUS.success?
       end
       health = JSON.parse(health)
