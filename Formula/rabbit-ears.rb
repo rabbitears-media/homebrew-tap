@@ -14,19 +14,19 @@ class RabbitEars < Formula
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/rabbitears-media/server/releases/download/v0.59.1/rabbit-ears-server-v0.59.1-darwin-arm64.tar.gz"
-      sha256 "53d465447e137dfc7105bbcafba61975d9cfe285b3debf889a5edc13a8d2f836"
+      url "https://github.com/rabbitears-media/server/releases/download/v0.60.0/rabbit-ears-server-v0.60.0-darwin-arm64.tar.gz"
+      sha256 "664737ee6c8229ba888e615eb8417e9abba3717d004461883068794d2bcd214c"
     end
   end
 
   on_linux do
     on_intel do
-      url "https://github.com/rabbitears-media/server/releases/download/v0.59.1/rabbit-ears-server-v0.59.1-linux-amd64.tar.gz"
-      sha256 "da834b914fce2722cf1ac4ee49805175f6c6f2fe32bc72397ceffb52aca15858"
+      url "https://github.com/rabbitears-media/server/releases/download/v0.60.0/rabbit-ears-server-v0.60.0-linux-amd64.tar.gz"
+      sha256 "c02fdaa2551c410e0824dc9ec6f566818c52591354a0b8da0b0e208e139a9129"
     end
     on_arm do
-      url "https://github.com/rabbitears-media/server/releases/download/v0.59.1/rabbit-ears-server-v0.59.1-linux-arm64.tar.gz"
-      sha256 "fe8d8343b0d518e22631fb6842da678c2253fe5562252cc1c9fa0d65139e2afc"
+      url "https://github.com/rabbitears-media/server/releases/download/v0.60.0/rabbit-ears-server-v0.60.0-linux-arm64.tar.gz"
+      sha256 "bbef17430beecf6485e5212919fc7e2528becc56a148b29df74b1377eeb4cb65"
     end
   end
 
