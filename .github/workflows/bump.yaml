@@ -1,0 +1,39 @@
+name: Bump
+
+# Points the formula at the latest server release, tests it, and pushes the
+# change to main. The check before Homebrew is set up keeps the hourly run
+# that finds nothing new short.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: bump
+
+jobs:
+  bump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: bump
+        run: |
+          make bump
+          git diff --quiet || echo "changed=true" >>"$GITHUB_OUTPUT"
+      - if: steps.bump.outputs.changed
+        uses: Homebrew/actions/setup-homebrew@main
+      # setup-homebrew checks the tap out again, so the bump is made again.
+      - if: steps.bump.outputs.changed
+        run: make bump lint test test-service
+      - if: steps.bump.outputs.changed
+        run: |
+          version=$(sed -n 's|.*/releases/download/v\([^/]*\)/.*|\1|p' Formula/rabbit-ears.rb | sort -u)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -am "chore(formula): bump rabbit-ears to ${version}"
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}" HEAD:main

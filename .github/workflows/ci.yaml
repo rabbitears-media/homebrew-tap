@@ -1,0 +1,30 @@
+name: CI
+
+# Every push tests on Linux. macOS runners cost far more, so the macOS leg
+# runs only when dispatched with macos set.
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      macos:
+        description: Also test on macOS
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(inputs.macos && '["ubuntu-latest","macos-latest"]' || '["ubuntu-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      # Checks this repository out as the rabbitears-media/tap tap.
+      - uses: Homebrew/actions/setup-homebrew@main
+      - run: make lint
+      - run: make test
+      - run: make test-service
