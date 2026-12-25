@@ -1,13 +1,13 @@
 name: CI
 
-# Every push tests on Linux. macOS runners cost far more, so the macOS leg
-# runs only when dispatched with macos set.
+# Every push tests on Linux. macOS runners cost far more, so macOS is tested
+# only when dispatched with macos set, and then instead of Linux.
 on:
   push:
   workflow_dispatch:
     inputs:
       macos:
-        description: Also test on macOS
+        description: Test on macOS instead of Linux
         type: boolean
         default: false
 
@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: ${{ fromJSON(inputs.macos && '["ubuntu-latest","macos-latest"]' || '["ubuntu-latest"]') }}
+        os: ${{ fromJSON(inputs.macos && '["macos-latest"]' || '["ubuntu-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 45
     steps:

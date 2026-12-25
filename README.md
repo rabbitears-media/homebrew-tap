@@ -46,7 +46,7 @@ at it, runs the tests and pushes the change to `main`.
 - The make targets link this checkout in as the `rabbitears-media/tap` tap
   and trust it, since Homebrew installs only from trusted taps.
 - CI runs on Linux for every push. Run it on macOS from the Actions tab: CI,
-  Run workflow, with "Also test on macOS" checked.
+  Run workflow, with "Test on macOS instead of Linux" checked.
 
 
 ------------------------------------------------------------------------
