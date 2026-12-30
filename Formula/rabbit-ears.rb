@@ -76,6 +76,7 @@ class RabbitEars < Formula
         health = Utils.popen_read("curl", "-fsS", "--max-time", "5", "http://127.0.0.1:#{port}/api/v2/health")
         break if $CHILD_STATUS.success?
       end
+      assert_predicate $CHILD_STATUS, :success?, "the server did not answer /api/v2/health in 30 seconds"
       health = JSON.parse(health)
       assert_equal "ok", health["status"]
       assert_equal version.to_s, health["version"]
